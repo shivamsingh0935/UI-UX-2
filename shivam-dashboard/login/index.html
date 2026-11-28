@@ -10,7 +10,7 @@
     // itself, so hand over automatically whenever its server is running.
     if (location.protocol === "file:") {
       fetch("http://localhost:8001/api/health", { mode: "no-cors" })
-        .then(function () { location.replace("http://localhost:8001/login"); })
+        .then(function () { location.replace("http://localhost:8001/"); })
         .catch(function () {});
     }
   </script>

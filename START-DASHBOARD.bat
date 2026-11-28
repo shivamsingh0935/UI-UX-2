@@ -21,7 +21,7 @@ if errorlevel 1 (
 )
 
 echo.
-echo Starting new dashboard project at http://localhost:8001/login
+echo Starting new dashboard project at http://localhost:8001/
 echo Browser apne aap khulega - agar na khule to ye link khol lena.
 echo.
 echo IMPORTANT: Ye window band mat karna, server isi window mein chalta hai.

@@ -544,7 +544,7 @@ def read_share(token):
 if __name__ == "__main__":
     # Separate project -> separate port so it can run beside the original.
     port = int(os.environ.get("PORT", "8001"))
-    url = "http://localhost:%d/login" % port
+    url = "http://localhost:%d/" % port
     print("Shivam Solar dashboard -> %s" % url)
     # Open the browser only after the server has had a moment to bind.
     threading.Timer(2.0, lambda: webbrowser.open(url)).start()
