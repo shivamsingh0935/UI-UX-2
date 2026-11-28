@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DEVANG Cloud | Login</title>
+  <meta name="description" content="DEVANG Cloud monitoring platform — login to manage your solar lights." />
+  <script>
+    // Opened as a local file: the real sign-in is served by the dashboard app
+    // itself, so hand over automatically whenever its server is running.
+    if (location.protocol === "file:") {
+      fetch("http://localhost:8001/api/health", { mode: "no-cors" })
+        .then(function () { location.replace("http://localhost:8001/login"); })
+        .catch(function () {});
+    }
+  </script>
+  <link rel="icon" href="/login/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/login/css/style.css" />
+</head>
+<body>
+
+  <!-- Preload curtain -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img class="loader__logo" src="/login/assets/logo-devang.png" alt="" />
+  </div>
+
+  <!-- Animated night solar scene: lights switch on by themselves -->
+  <div class="scene" id="scene" aria-hidden="true">
+    <div class="scene__parallax" id="parallax">
+      <div class="scene__zoom">
+        <div class="scene__bg scene__bg--off"></div>
+        <div class="scene__bg scene__bg--on" id="lightsLayer"></div>
+        <div class="scene__stars" id="stars"></div>
+      </div>
+    </div>
+    <div class="scene__clouds">
+      <span class="cloud cloud--1"></span>
+      <span class="cloud cloud--2"></span>
+      <span class="cloud cloud--3"></span>
+      <span class="cloud cloud--4"></span>
+    </div>
+    <canvas class="scene__motes" id="motes"></canvas>
+    <div class="scene__vignette"></div>
+    <div class="scene__grain"></div>
+  </div>
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="DEVANG home">
+      <img class="brand__logo" src="/login/assets/logo-devang.png" alt="DEVANG" width="164" height="40" />
+      <span class="brand__tag">CLOUD MONITORING</span>
+    </a>
+    <a class="topbar__help" href="#">Help Center</a>
+  </header>
+
+  <!-- Login card -->
+  <main class="stage">
+    <section class="login-card" id="loginCard" aria-label="Account login">
+      <span class="login-card__shine" aria-hidden="true"></span>
+
+      <h1 class="login-card__title">Login</h1>
+
+      <div class="tabs" role="tablist" aria-label="Login method">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="account">Account</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="code">Verification Code</button>
+        <span class="tabs__ink" id="tabInk" aria-hidden="true"></span>
+      </div>
+
+      <form class="login-form" id="loginForm" data-tab="account" novalidate>
+        <div class="panel is-active" data-panel="account">
+          <label class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="8" r="3.6" />
+                <path d="M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2" />
+              </svg>
+            </span>
+            <input id="username" name="username" type="text" placeholder="Username/Email" autocomplete="username" spellcheck="false" />
+          </label>
+
+          <label class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2" />
+                <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7" />
+                <circle cx="12" cy="15.3" r="1.3" fill="currentColor" stroke="none" />
+              </svg>
+            </span>
+            <input id="password" name="password" type="password" placeholder="Password" autocomplete="current-password" />
+            <button class="field__eye" id="eyeBtn" type="button" aria-label="Show password">
+              <svg class="eye eye--open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12Z" />
+                <circle cx="12" cy="12" r="2.8" />
+              </svg>
+              <svg class="eye eye--closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <path d="M4 4.5 20 19.5" />
+                <path d="M2.5 12S6 5.8 12 5.8c1.8 0 3.4.6 4.7 1.4M21.5 12s-3.5 6.2-9.5 6.2c-1.9 0-3.5-.6-4.8-1.5" />
+              </svg>
+            </button>
+          </label>
+        </div>
+
+        <div class="panel" data-panel="code">
+          <label class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <circle cx="12" cy="8" r="3.6" />
+                <path d="M4.8 20.2c.6-3.9 3.6-6.2 7.2-6.2s6.6 2.3 7.2 6.2" />
+              </svg>
+            </span>
+            <input id="username2" name="username2" type="text" placeholder="Username/Email" autocomplete="username" spellcheck="false" />
+          </label>
+
+          <label class="field">
+            <span class="field__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+                <rect x="3.5" y="6" width="17" height="12" rx="2.4" />
+                <path d="M7.5 10h.01M11.5 10h.01M15.5 10h.01M7.5 14h.01M11.5 14h.01M15.5 14h.01" stroke-width="2.2" />
+              </svg>
+            </span>
+            <input id="code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Verification code" />
+            <button class="field__code" id="getCode" type="button">Get code</button>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <a class="link link--account" href="#">Forgot Password?</a>
+          <a class="link link--code" href="#">Didn't receive the code?</a>
+        </div>
+
+        <button class="btn" id="loginBtn" type="submit">
+          <span class="btn__label">Login</span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+
+        <label class="agree">
+          <input id="agree" type="checkbox" checked />
+          <span class="agree__box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12.5l4.2 4.2L19 7" />
+            </svg>
+          </span>
+          <span class="agree__text">
+            I have read and agree to <a href="#">Privacy Policy</a> and <a href="#">User Agreement</a>
+          </span>
+        </label>
+      </form>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-foot">
+    <span class="page-foot__copy">© 2026 DEVANG. All rights reserved.</span>
+    <label class="lang">
+      <svg class="lang__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <circle cx="12" cy="12" r="8.4" />
+        <path d="M3.6 12h16.8M12 3.6c2.3 2.3 3.5 5.2 3.5 8.4s-1.2 6.1-3.5 8.4c-2.3-2.3-3.5-5.2-3.5-8.4S9.7 5.9 12 3.6Z" />
+      </svg>
+      <select id="langSelect" aria-label="Language">
+        <option>English</option>
+        <option>हिन्दी</option>
+        <option>Español</option>
+        <option>中文</option>
+        <option>العربية</option>
+      </select>
+    </label>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/login/js/main.js"></script>
+</body>
+</html>
